@@ -13,6 +13,10 @@
   var OAI_PIXEL_ID = 'Y5LYCUtwkb364pVTgAgeaQ';   // источник «SUBNEX Website» (Ads Manager → Conversions). Больше нигде на сайте.
   var OAI_SENT = 'subnex_oai_sent';   // id, уже отправленные Pixel'ем из этого браузера
   var OAI_IDS = 'subnex_oai_ids';     // id всех новых заявок из этого браузера — для отзыва согласия
+  /* Meta (Facebook/Instagram) Pixel — набор данных «Subnex website» в портфолио Subnex (Business Manager 2149063525722466),
+     подключён к рекламному аккаунту Subnex Ads 2396924157724538. Грузится ТОЛЬКО после «Accept».
+     Событие Lead — только для новой заявки в обслуживаемом районе (res.new === true), eventID = lead_event_id. */
+  var FB_PIXEL_ID = '2065055414154689';
   var API = 'https://hgnihlkiccfbrejbpojp.supabase.co/rest/v1/rpc/';
   var ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhnbmlobGtpY2NmYnJlamJwb2pwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODM2OTU2MDMsImV4cCI6MjA5OTI3MTYwM30.AqPTMYqWt_Kc1IZX5pkB9MvrGL1IXr_PAVlH9I0g3ZQ';
 
@@ -43,6 +47,21 @@
     window.oaiq('consent', true);
   }
   loadOai();
+
+  /* ── Meta Pixel: официальный загрузчик, только при согласии. ── */
+  function loadFb() {
+    if (!FB_PIXEL_ID || stored() !== 'granted' || window.fbq) return;
+    !function (f, b, e, v, n, t, s) {
+      if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
+      if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0'; n.queue = [];
+      t = b.createElement(e); t.async = !0; t.src = v;
+      s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s);
+    }(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
+    window.fbq('consent', 'grant');
+    window.fbq('init', FB_PIXEL_ID);
+    window.fbq('track', 'PageView');
+  }
+  loadFb();
   function sha(s) {
     if (!s || !window.crypto || !crypto.subtle || !window.TextEncoder) return Promise.resolve(null);
     return crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)).then(function (b) {
@@ -78,7 +97,7 @@
     box.className = 'sx-cookie';
     box.setAttribute('role', 'dialog');
     box.setAttribute('aria-label', 'Cookie choice');
-    box.innerHTML = '<p>We use cookies to see how people find us and to measure our adverts with Google and OpenAI. ' +
+    box.innerHTML = '<p>We use cookies to see how people find us and to measure our adverts with Google, Meta (Facebook and Instagram) and OpenAI. ' +
       'If you accept and book, hashed contact details and your postcode are shared with them for this. ' +
       '<a href="/privacy/">Privacy</a></p>' +
       '<div class="sx-b"><button type="button" class="sx-ok">Accept</button>' +
@@ -87,7 +106,7 @@
     document.documentElement.classList.add('sx-cookie-open');
     function done(v) {
       store(v);
-      if (v === 'granted') { gtag('consent', 'update', GRANTED); loadOai(); }
+      if (v === 'granted') { gtag('consent', 'update', GRANTED); loadOai(); loadFb(); }
       box.remove();
       document.documentElement.classList.remove('sx-cookie-open');
     }
@@ -144,6 +163,7 @@
        плюс ChatGPT Ads lead_created — только если сервер подтвердил НОВУЮ заявку (res.new === true). */
     lead: function (email, phone, res) {
       try { this.oaiLead(email, phone, res); } catch (e) {}
+      try { this.fbLead(email, phone, res); } catch (e) {}
       try {
         gtag('event', 'generate_lead', { page: location.pathname });
         if (ADS_ID && ADS_LABEL) {
@@ -175,6 +195,31 @@
         window.oaiq('measure', 'lead_created', { type: 'customer_action' }, { event_id: id });
       });
       return true;
+    },
+    /* Meta Lead: только новая заявка в обслуживаемом районе и только при согласии. Email и телефон Pixel
+       хэширует в браузере (SHA-256) сам до отправки (advanced matching). */
+    fbLead: function (email, phone, res) {
+      var id = res && res.new === true && typeof res.lead_event_id === 'string' ? res.lead_event_id : '';
+      if (!id || !FB_PIXEL_ID || stored() !== 'granted') return false;
+      loadFb();
+      var m = {};
+      var em = String(email || '').trim().toLowerCase();
+      if (em) m.em = em;
+      var ph = oaiPhone(phone);
+      if (ph) m.ph = ph;
+      m.country = 'gb';
+      window.fbq('init', FB_PIXEL_ID, m);
+      window.fbq('track', 'Lead', {}, { eventID: id });
+      return true;
+    },
+    /* Meta: отзыв согласия — Pixel перестаёт слать события, cookie _fbp/_fbc стираются. */
+    revokeFb: function () {
+      try { if (window.fbq) window.fbq('consent', 'revoke'); } catch (e) {}
+      ['_fbp', '_fbc'].forEach(function (n) {
+        ['', '; domain=.' + location.hostname.replace(/^www\./, ''), '; domain=' + location.hostname].forEach(function (d) {
+          document.cookie = n + '=; Max-Age=0; path=/' + d;
+        });
+      });
     },
     /* Отзыв согласия (/privacy/ → «Change your cookie choice»): Pixel выключается и стирает свои cookie,
        сервер снимает ещё не отправленные события этих заявок. Уже переданное в OpenAI отозвать нельзя. */
