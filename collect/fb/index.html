@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Free Clothes Collection from Your Doorstep | SUBNEX</title>
+  <meta name="description" content="Free doorstep clothes collection in South Wales and Bristol. Check your postcode and book online in 2 minutes. No need to be in."/>
+  <meta name="robots" content="noindex, follow"/>
+  <link rel="canonical" href="https://subnex.co.uk/collect/fb/"/>
+  <meta name="theme-color" content="#0D0D1A"/>
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon.png"/>
+  <link rel="apple-touch-icon" href="/favicon.png"/>
+
+  <!-- Google tag с Consent Mode: до выбора посетителя cookie не ставятся -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied', wait_for_update: 500 });
+    try { if (localStorage.getItem('subnex_consent') === 'granted') gtag('consent', 'update', { ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted', analytics_storage: 'granted' }); } catch (e) {}
+    gtag('js', new Date());
+    gtag('config', 'G-NW09V1DXZT');
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-NW09V1DXZT"></script>
+  <script src="/site.js?v=20261213fb"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+
+  <style>
+    :root {
+      --bg: #0D0D1A; --bg-2: #12121F; --surface: #1C1C30; --surface-2: #22223A;
+      --border: rgba(255,255,255,.08); --border-2: rgba(255,255,255,.14);
+      --green: #2ECC71; --green-pale: rgba(46,204,113,.09); --amber: #F5B942; --red: #E74C3C;
+      --white: #FFFFFF; --text: #E8E8F0; --muted: #9A9AB8; --faint: #8C8CB0;
+      --head: 'Poppins', Arial, sans-serif; --body: 'Inter', Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+    body { margin: 0; background: var(--bg); color: var(--text); font: 400 16px/1.6 var(--body); }
+    a { color: var(--green); }
+    img { max-width: 100%; display: block; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+
+    /* Шапка */
+    .top { padding: 16px 0; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--white); text-decoration: none; }
+    .brand img { width: 36px; height: 36px; border-radius: 50%; }
+    .brand b { display: block; font: 800 17px/1 var(--head); letter-spacing: -.2px; }
+    .brand small { display: block; font: 700 9px/1.4 var(--head); letter-spacing: 3px; color: var(--green); }
+
+    /* Первый экран */
+    .hero { padding: 8px 0 40px; position: relative; overflow: hidden; }
+    .hero::before { content: ''; position: absolute; width: 520px; height: 520px; right: -160px; top: -200px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(46,204,113,.16), transparent 65%); pointer-events: none; }
+    .hero-grid { display: grid; grid-template-columns: 1fr; gap: 22px; align-items: start; position: relative; }
+    /* Mobile: photo sits behind the headline as a backdrop; the form stays where it was. */
+    .hero-grid > :not(.hero-photo) { position: relative; z-index: 1; }
+    .hero-photo { position: absolute; left: -20px; right: -20px; top: -8px; height: 330px; margin: 0; overflow: hidden; pointer-events: none; }
+    .hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 72% 62%; display: block; }
+    .hero-photo::after { content: ''; position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(13,13,26,.30) 0%, rgba(13,13,26,.55) 45%, rgba(13,13,26,.92) 80%, var(--bg) 100%); }
+    .hero-copy h1, .hero-copy .lead { text-shadow: 0 2px 14px rgba(0,0,0,.65); }
+    .hero-copy .lead { color: #D9DBEA; }
+    .hero-copy .eyebrow { background: rgba(13,13,26,.72); backdrop-filter: blur(4px); }
+    .eyebrow { display: inline-block; font: 700 11px/1 var(--head); letter-spacing: 2.5px; text-transform: uppercase; color: var(--green);
+      background: var(--green-pale); border: 1px solid rgba(46,204,113,.3); border-radius: 100px; padding: 8px 12px; }
+    h1 { font: 800 clamp(29px, 7vw, 50px)/1.08 var(--head); letter-spacing: -1px; color: var(--white); margin: 14px 0 10px; }
+    h1 em { font-style: normal; color: var(--green); }
+    .lead { font-size: 16px; color: var(--muted); margin: 0; max-width: 34em; }
+    .ticks { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+    .ticks li { display: flex; gap: 10px; align-items: flex-start; font-weight: 500; color: var(--text); }
+    .ticks li::before { content: '✓'; flex: none; width: 22px; height: 22px; border-radius: 50%; background: var(--green); color: #0A1A0D;
+      font: 800 12px/22px var(--head); text-align: center; margin-top: 2px; }
+
+    /* Форма */
+    .card { background: var(--surface); border: 1px solid var(--border-2); border-radius: 22px; padding: 22px 18px; box-shadow: 0 10px 40px rgba(0,0,0,.45); }
+    .card h2 { font: 700 21px/1.25 var(--head); color: var(--white); margin: 0 0 4px; }
+    .card .sub { color: var(--muted); font-size: 14px; margin: 0 0 16px; }
+    .f { margin-bottom: 14px; }
+    .f label { display: block; font: 600 13px/1.3 var(--head); color: var(--text); margin-bottom: 6px; }
+    .f label span { color: var(--faint); font-weight: 500; }
+    .f input, .f textarea { width: 100%; background: var(--bg-2); border: 1px solid var(--border-2); border-radius: 12px; color: var(--white);
+      font: 400 16px/1.4 var(--body); padding: 13px 14px; outline: none; transition: border-color .2s; }
+    .f input:focus, .f textarea:focus { border-color: var(--green); }
+    .f input.bad { border-color: var(--red); }
+    .f textarea { min-height: 76px; resize: vertical; }
+    .err { display: none; color: var(--red); font: 600 12px/1.4 var(--head); margin-top: 5px; }
+    .err.show { display: block; }
+    .row2 { display: grid; grid-template-columns: 1fr; gap: 0 12px; }
+    .area { display: none; font: 600 13px/1.5 var(--head); border-radius: 12px; padding: 10px 12px; margin: -4px 0 14px;
+      color: var(--amber); background: rgba(245,185,66,.08); border: 1px solid rgba(245,185,66,.35); }
+    .area.ok { color: var(--green); background: var(--green-pale); border-color: rgba(46,204,113,.35); }
+    .area.show { display: block; }
+    .bags { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .bags button { background: var(--bg-2); border: 1px solid var(--border-2); color: var(--text); border-radius: 12px; padding: 12px 4px;
+      font: 600 14px/1.2 var(--head); cursor: pointer; }
+    .bags button.on { border-color: var(--green); background: var(--green-pale); color: var(--green); }
+    .days { display: none; }
+    .days.show { display: block; }
+    .dayopts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .dayopts button { background: var(--bg-2); border: 1px solid var(--border-2); color: var(--text); border-radius: 12px; padding: 12px 6px;
+      font: 600 14px/1.25 var(--head); cursor: pointer; }
+    .dayopts button.on { border-color: var(--green); background: var(--green-pale); color: var(--green); }
+    .days .hint { color: var(--faint); font-size: 12.5px; margin: 8px 0 0; }
+    .go { width: 100%; border: 0; border-radius: 100px; background: var(--green); color: #0A1A0D; font: 800 17px/1 var(--head);
+      padding: 17px 20px; cursor: pointer; box-shadow: 0 6px 24px rgba(46,204,113,.35); margin-top: 4px; }
+    .go:disabled { opacity: .6; cursor: default; }
+    .small { color: var(--muted); font-size: 12.5px; text-align: center; margin: 12px 0 0; }
+    .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+    .done { display: none; text-align: center; padding: 18px 4px; }
+    .done .ic { width: 58px; height: 58px; border-radius: 50%; background: var(--green); color: #0A1A0D; font: 800 28px/58px var(--head); margin: 0 auto 14px; }
+    .done h2 { margin-bottom: 8px; }
+    .done p { color: var(--muted); margin: 0 0 8px; }
+
+    /* Страница для Facebook/Instagram: форма в два шага, узкий баннер cookie */
+    #step2 { display: none; }
+    #step2.show { display: block; }
+    .check { margin-top: 0; }
+    .check.off { display: none; }
+    .hint2 { display: none; font: 600 13px/1.5 var(--head); color: var(--amber); margin-top: 6px; }
+    .hint2.show { display: block; }
+    .hint2 button { background: none; border: 0; padding: 0; color: var(--green); font: inherit; text-decoration: underline; cursor: pointer; }
+    .areas-h { font: 700 15px/1.3 var(--head); color: var(--white); margin: 0 0 6px; }
+    .nope { color: var(--text); margin: 0 0 14px; }
+    .sx-cookie { padding: 11px 13px !important; font-size: 12.5px !important; line-height: 1.42 !important; border-radius: 14px !important; }
+    .sx-cookie p { margin-bottom: 9px !important; }
+    .sx-cookie button { padding: 9px 12px !important; font-size: 13px !important; }
+    .sx-cookie .sx-no { background: rgba(255,255,255,.12) !important; }
+
+    @media (min-width: 960px) { .hero-grid > .card { align-self: start !important; } }
+
+    /* Разделы */
+    section.s { padding: 44px 0; border-top: 1px solid var(--border); }
+    .s h2.t { font: 800 clamp(24px, 5vw, 34px)/1.15 var(--head); letter-spacing: -.5px; color: var(--white); margin: 0 0 8px; }
+    .s .st { color: var(--muted); margin: 0 0 24px; max-width: 40em; }
+    .steps { display: grid; grid-template-columns: 1fr; gap: 14px; counter-reset: st; }
+    .step { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 18px; }
+    .step::before { counter-increment: st; content: counter(st); display: inline-block; width: 34px; height: 34px; border-radius: 50%;
+      border: 1px solid var(--green); color: var(--green); font: 800 15px/32px var(--head); text-align: center; margin-bottom: 10px; }
+    .step h3 { font: 700 17px/1.3 var(--head); color: var(--white); margin: 0 0 6px; }
+    .step p { margin: 0; color: var(--muted); font-size: 15px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+    .chips span { background: var(--surface); border: 1px solid var(--border-2); border-radius: 100px; padding: 9px 14px; font: 600 14px/1 var(--head); color: var(--text); }
+    .note { background: var(--green-pale); border-left: 3px solid var(--green); border-radius: 10px; padding: 13px 15px; color: #CFEFDC; font-size: 15px; }
+    .areas { columns: 2; column-gap: 24px; padding: 0; margin: 0 0 16px; list-style: none; }
+    .areas li { padding: 5px 0; font-weight: 500; break-inside: avoid; }
+    .areas li::before { content: '•'; color: var(--green); margin-right: 8px; }
+    details { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 0 16px; margin-bottom: 10px; }
+    summary { cursor: pointer; list-style: none; padding: 15px 0; font: 700 16px/1.35 var(--head); color: var(--white); display: flex; justify-content: space-between; gap: 12px; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: '+'; color: var(--green); font-size: 22px; line-height: 1; }
+    details[open] summary::after { content: '–'; }
+    details p { margin: 0 0 15px; color: var(--muted); }
+    .cta2 { text-align: center; }
+    .cta2 a { display: inline-block; background: var(--green); color: #0A1A0D; text-decoration: none; font: 800 17px/1 var(--head);
+      padding: 17px 30px; border-radius: 100px; box-shadow: 0 6px 24px rgba(46,204,113,.35); }
+    footer { border-top: 1px solid var(--border); padding: 26px 0 90px; color: var(--muted); font-size: 13px; }
+    footer a { color: var(--muted); }
+
+    /* Кнопка внизу экрана на телефоне, пока форма не видна */
+    .sticky { position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 50; display: none; }
+    .sticky a { display: block; text-align: center; background: var(--green); color: #0A1A0D; text-decoration: none; font: 800 16px/1 var(--head);
+      padding: 16px; border-radius: 100px; box-shadow: 0 8px 30px rgba(0,0,0,.5); }
+    .sticky.show { display: block; }
+    html.sx-cookie-open .sticky { display: none; }
+
+    @media (min-width: 720px) {
+      .row2 { grid-template-columns: 1fr 1fr; }
+      .steps { grid-template-columns: repeat(3, 1fr); }
+      .areas { columns: 3; }
+      .card { padding: 28px 26px; }
+    }
+    @media (min-width: 960px) {
+      .hero { padding: 24px 0 64px; }
+      .hero::before { display: none; }
+      .hero-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto auto 1fr; grid-template-areas: "copy card" "ticks card" "photo card";
+        gap: 0 48px; align-items: stretch; }
+      .hero-photo { position: relative; left: auto; right: auto; top: auto; height: auto; grid-area: photo; margin-top: 28px; border-radius: 22px;
+        min-height: 220px; align-self: stretch; border: 1px solid var(--border-2); box-shadow: 0 10px 40px rgba(0,0,0,.45); pointer-events: auto; }
+      .hero-photo::after { display: none; }
+      .hero-copy h1, .hero-copy .lead { text-shadow: none; }
+      .hero-copy .lead { color: var(--muted); }
+      .hero-copy { grid-area: copy; padding-top: 0; }
+      .hero-grid .card { grid-area: card; }
+      .hero-grid .ticks { grid-area: ticks; align-self: start; margin-top: 24px; }
+      .lead { font-size: 17px; }
+      .sticky { display: none !important; }
+      footer { padding-bottom: 30px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <span class="brand"><img src="/favicon.png" alt="" width="36" height="36"/><span><b>SUBNEX</b><small>GROUP</small></span></span>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div class="wrap hero-grid">
+        <figure class="hero-photo">
+          <img src="/collect/img/doorstep-1600.webp" srcset="/collect/img/doorstep-800.webp 800w, /collect/img/doorstep-1600.webp 1600w"
+               sizes="(min-width: 960px) 560px, 100vw" width="1600" height="900" decoding="async" fetchpriority="high"
+               alt="Bags of clothes left on a doorstep for collection"/>
+        </figure>
+        <div class="hero-copy">
+          <span class="eyebrow">South Wales &amp; Bristol</span>
+          <h1>Free clothes collection <em>from your doorstep</em></h1>
+          <p class="lead">Book online in 2 minutes. No need to be in.</p>
+        </div>
+
+        <div class="card" id="book">
+          <form id="f" novalidate>
+            <h2>Book your free collection</h2>
+            <p class="sub">Pop in your postcode to see the days we collect near you.</p>
+            <div class="hp" aria-hidden="true"><label for="website">Leave this field empty</label><input type="text" id="website" tabindex="-1" autocomplete="off"/></div>
+
+            <div class="f">
+              <label for="postcode">Your postcode</label>
+              <input type="text" id="postcode" autocomplete="postal-code" autocapitalize="characters" enterkeyhint="go" placeholder="CF14 4PZ" maxlength="9"/>
+              <div class="err" id="postcodeErr">Please enter a full UK postcode, for example CF14 4PZ.</div>
+            </div>
+            <div class="area" id="area" role="status" aria-live="polite"></div>
+            <button type="button" class="go check" id="check">Check my postcode</button>
+
+            <div id="step2">
+              <div class="f days" id="days">
+                <label id="daysLabel">Pick a day <span>(optional)</span></label>
+                <div class="dayopts" role="group" aria-labelledby="daysLabel" id="dayOpts"></div>
+                <p class="hint">None of these suit you? Leave it and we'll send you a date.</p>
+              </div>
+              <div class="f">
+                <label for="address">House number and street</label>
+                <input type="text" id="address" autocomplete="street-address" placeholder="14 High Street"/>
+                <div class="err" id="addressErr">Please enter your house number and street.</div>
+              </div>
+              <div class="f">
+                <label for="name">Your name</label>
+                <input type="text" id="name" autocomplete="name" placeholder="Jane Smith"/>
+                <div class="err" id="nameErr">Please enter your name.</div>
+              </div>
+              <div class="f">
+                <label for="contact">Email or mobile <span>(we send your date here)</span></label>
+                <input type="text" id="contact" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" placeholder="jane@example.com or 07…"/>
+                <div class="err" id="contactErr"></div>
+                <div class="hint2" id="contactHint"></div>
+              </div>
+              <div class="f">
+                <label id="bagsLabel">How many bags?</label>
+                <div class="bags" role="group" aria-labelledby="bagsLabel">
+                  <button type="button" data-v="1-5" aria-pressed="false">1 to 5</button>
+                  <button type="button" data-v="5-10" aria-pressed="false">6 to 10</button>
+                  <button type="button" data-v="10+" aria-pressed="false">Over 10</button>
+                </div>
+                <div class="err" id="bagsErr">Please choose roughly how many bags.</div>
+              </div>
+              <div class="f">
+                <label for="notes">Anything we should know? <span>(optional)</span></label>
+                <textarea id="notes" placeholder="e.g. bags will be by the side gate"></textarea>
+              </div>
+              <button type="submit" class="go" id="go">Book my free collection</button>
+            </div>
+            <p class="small">No charge. We only use your details to arrange your collection. <a href="/privacy/">Privacy</a></p>
+          </form>
+          <div class="done" id="done" role="status" aria-live="polite">
+            <div class="ic">✓</div>
+            <h2 id="doneTitle">Thank you!</h2>
+            <p id="doneText"></p>
+            <p id="doneKeep">Please keep your bags indoors until your date is confirmed.</p>
+          </div>
+        </div>
+
+        <ul class="ticks">
+          <li>Free, with nothing to pay</li>
+          <li>No need to be in: leave your bags on the doorstep</li>
+          <li>A reminder the evening before and a 2‑hour window on the day</li>
+        </ul>
+      </div>
+    </div>
+
+    <section class="s" id="how">
+      <div class="wrap">
+        <h2 class="t">How it works</h2>
+        <p class="st">Three simple steps, and we do the lifting.</p>
+        <div class="steps">
+          <div class="step"><h3>Book online</h3><p>Tell us where you are and pick a day. It takes about 2 minutes.</p></div>
+          <div class="step"><h3>Bag it up</h3><p>Any bags will do. Please check pockets and bags for valuables first.</p></div>
+          <div class="step"><h3>Leave it out</h3><p>We'll send you a 2‑hour window that morning. Leave your bags on the doorstep and we'll collect them.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="s" id="take">
+      <div class="wrap">
+        <h2 class="t">What we take</h2>
+        <p class="st">For men, women, children and babies.</p>
+        <div class="chips">
+          <span>Clothes</span><span>Shoes</span><span>Bags &amp; accessories</span>
+          <span>Baby clothes</span><span>Jackets &amp; coats</span><span>Bric-a-brac</span>
+        </div>
+        <p class="nope">Sorry, we can't take duvets, pillows, bedding or books.</p>
+        <p class="note">Please make sure everything is clean, dry and good enough to wear again.</p>
+      </div>
+    </section>
+
+    <section class="s" id="where">
+      <div class="wrap">
+        <h2 class="t">Where we collect</h2>
+        <p class="st"><a href="#book">Enter your postcode</a> to see the days for your street.</p>
+        <p class="areas-h">South Wales</p>
+        <ul class="areas">
+          <li>Cardiff</li><li>Newport</li><li>Caerphilly</li><li>Pontypridd</li><li>Rhondda</li><li>Merthyr Tydfil</li>
+          <li>Bridgend</li><li>Penarth &amp; Barry</li><li>Llantrisant</li><li>Blackwood</li><li>Cwmbran</li><li>Pontypool</li>
+        </ul>
+        <p class="areas-h">Bristol</p>
+        <ul class="areas">
+          <li>Bristol city</li><li>Bedminster</li><li>Fishponds</li><li>Kingswood</li><li>Filton</li><li>Bradley Stoke</li>
+          <li>Portishead</li><li>Keynsham</li><li>Yate</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="s" id="faq">
+      <div class="wrap">
+        <h2 class="t">Questions</h2>
+        <details><summary>Is it really free?</summary><p>Yes. There's nothing to pay, now or later.</p></details>
+        <details><summary>Do I need to be in?</summary><p>No. Leave your bags on the doorstep, or anywhere our driver can see them from the street.</p></details>
+        <details><summary>What if the date doesn't suit me?</summary><p>Your message from us has a link to choose another day.</p></details>
+        <details><summary>Are you a charity?</summary><p>No, we're a local company based in South Wales. We sort everything at our warehouse and sell what can be worn again. That's what pays for the free collection.</p></details>
+        <div class="cta2" style="margin-top:26px"><a href="#book">Book my free collection</a></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      © 2026 SUBNEX GROUP LTD · Company number 16916876 · Registered in England &amp; Wales ·
+      <a href="mailto:collections@subnex.co.uk">collections@subnex.co.uk</a> · <a href="/privacy/">Privacy</a>
+    </div>
+  </footer>
+
+  <div class="sticky" id="sticky"><a href="#book">Book my free collection</a></div>
+
+  <script>
+  /* Посадочная страница для рекламы Facebook и Instagram. Отличия от /collect/: сначала только индекс, потом остальное;
+     одно поле «email или мобильный»; South Wales и Bristol; без новогоднего оформления. Сервер и метки рекламы те же. */
+  (function () {
+    var API = 'https://hgnihlkiccfbrejbpojp.supabase.co/rest/v1/rpc/';
+    var KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhnbmlobGtpY2NmYnJlamJwb2pwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODM2OTU2MDMsImV4cCI6MjA5OTI3MTYwM30.AqPTMYqWt_Kc1IZX5pkB9MvrGL1IXr_PAVlH9I0g3ZQ';
+    var COPY_KEY = '15760e61-18a7-4c6f-ab5a-6c344a1a69ea'; // копия заявки письмом на info@ (Web3Forms), как на главной
+    var CHECK_URL = 'https://hgnihlkiccfbrejbpojp.supabase.co/functions/v1/subnex-email-check';
+    var PC_RE = /^[A-Z]{1,2}[0-9][A-Z0-9]? ?[0-9][A-Z]{2}$/;
+    var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/;
+    var MAIL_GONE = 'This email address doesn\u2019t exist. Please check it, or use your mobile number instead.';
+    var openedAt = Date.now(), bags = '', areaSeq = 0, areaTimer = null, pick = '', geoCache = {}, served = true, opened = false;
+    function $(id) { return document.getElementById(id); }
+    function v(id) { return $(id).value.trim(); }
+    function rpc(name, body) {
+      return fetch(API + name, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: KEY, Authorization: 'Bearer ' + KEY }, body: JSON.stringify(body) });
+    }
+    function pc() { var p = v('postcode').toUpperCase().replace(/\s+/g, ''); return p.length > 4 ? p.slice(0, -3) + ' ' + p.slice(-3) : p; }
+    function bad(id, on) { var el = $(id); if (el.tagName === 'INPUT') el.classList.toggle('bad', on); $(id + 'Err').classList.toggle('show', on); return on; }
+    function wait(ms) { return new Promise(function (res) { setTimeout(function () { res(null); }, ms); }); }
+
+    // Координаты индекса (postcodes.io); результат запоминаем, чтобы не спрашивать дважды.
+    function geo(p) {
+      var k = p.replace(/\s+/g, '');
+      if (!geoCache[k]) geoCache[k] = Promise.race([
+        fetch('https://api.postcodes.io/postcodes/' + encodeURIComponent(k))
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (j) { return j && j.result ? { lat: j.result.latitude, lng: j.result.longitude } : null; })
+          .catch(function () { return null; }),
+        new Promise(function (res) { setTimeout(function () { res(null); }, 4000); })
+      ]).then(function (g) { if (!g) delete geoCache[k]; return g; });
+      return geoCache[k];
+    }
+    // Дни, которые можно выбрать прямо в форме (тот же планировщик, что и письмо с датой).
+    function clearDays() { pick = ''; $('dayOpts').innerHTML = ''; $('days').classList.remove('show'); }
+    function loadDays(p, seq) {
+      geo(p).then(function (g) {
+        if (!g || seq !== areaSeq) return null;
+        return rpc('subnex_booking_days', { p_postcode: p, p_lat: g.lat, p_lng: g.lng }).then(function (r) { return r.ok ? r.json() : null; });
+      }).then(function (j) {
+        if (seq !== areaSeq || !j || !j.ok || !j.days || !j.days.length) return;
+        var box = $('dayOpts'); box.innerHTML = '';
+        j.days.forEach(function (x) {
+          var b = document.createElement('button');
+          b.type = 'button'; b.textContent = x.label; b.setAttribute('data-day', x.day); b.setAttribute('aria-pressed', 'false');
+          b.addEventListener('click', function () {
+            var on = !b.classList.contains('on');
+            box.querySelectorAll('button').forEach(function (y) { y.classList.remove('on'); y.setAttribute('aria-pressed', 'false'); });
+            if (on) { b.classList.add('on'); b.setAttribute('aria-pressed', 'true'); }
+            pick = on ? x.day : '';
+          });
+          box.appendChild(b);
+        });
+        $('days').classList.add('show');
+        var note = $('area'); note.textContent = note.textContent;
+      }).catch(function () {});
+    }
+
+    // Шаг 2 открывается после проверки индекса. Нет ответа от сервера — всё равно открываем, заявку не теряем.
+    function openStep2() {
+      $('check').classList.add('off'); $('step2').classList.add('show');
+      $('go').textContent = served ? 'Book my free collection' : 'Let me know when you do';
+      if (!opened) { opened = true; $('book').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    }
+    function checkArea(byUser) {
+      var p = pc(), box = $('area'), seq = ++areaSeq;
+      clearDays();
+      if (!PC_RE.test(p)) { box.classList.remove('show'); if (byUser) { bad('postcode', true); $('postcode').focus(); } return; }
+      bad('postcode', false);
+      if (byUser) { $('check').disabled = true; $('check').textContent = 'Checking…'; }
+      Promise.race([rpc('subnex_area_check', { p_postcode: p }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }), wait(5000)]).then(function (j) {
+        $('check').disabled = false; $('check').textContent = 'Check my postcode';
+        if (seq !== areaSeq) return;
+        served = !(j && j.valid && j.served === false);
+        var t = j && window.SubnexSite ? SubnexSite.areaText(j) : null;
+        if (t) {
+          box.textContent = served ? '✓ ' + t.text.replace(' We will email you the exact date.', '')
+            : 'We don\u2019t collect in ' + j.district + ' yet. Leave your details and we\u2019ll let you know when we do.';
+          box.classList.toggle('ok', served); box.classList.add('show');
+        } else box.classList.remove('show');
+        openStep2();
+        if (served) loadDays(p, seq);
+      });
+    }
+    $('check').addEventListener('click', function () { checkArea(true); });
+    $('postcode').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); checkArea(true); } });
+    $('postcode').addEventListener('input', function () { bad('postcode', false); clearTimeout(areaTimer); if (opened || PC_RE.test(pc())) areaTimer = setTimeout(checkArea, 700); });
+    $('postcode').addEventListener('blur', function () { if (PC_RE.test(pc())) $('postcode').value = pc(); });
+    ['address', 'name', 'contact'].forEach(function (id) { $(id).addEventListener('input', function () { bad(id, false); if (id === 'contact') $('contactHint').classList.remove('show'); }); });
+    document.querySelectorAll('.bags button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        document.querySelectorAll('.bags button').forEach(function (x) { x.classList.remove('on'); x.setAttribute('aria-pressed', 'false'); });
+        b.classList.add('on'); b.setAttribute('aria-pressed', 'true'); bags = b.getAttribute('data-v'); $('bagsErr').classList.remove('show');
+      });
+    });
+
+    // Одно поле: есть «@» — это email, иначе мобильный. Правила те же, что на главной (24.11.2026).
+    function contact() { var c = v('contact'); return c.indexOf('@') >= 0 ? { email: c.replace(/\s+/g, ''), phone: '' } : { email: '', phone: c }; }
+    function isUkMobile(ph) {
+      var p = ph.replace(/\(\s*0\s*\)/g, '').replace(/[\s().\-\u200B]/g, '');
+      if (/^0044/.test(p)) p = '+' + p.slice(2);
+      if (/^\+440\d{10}$/.test(p)) p = '+44' + p.slice(4);
+      if (/^07\d{9}$/.test(p)) p = '+44' + p.slice(1);
+      if (/^44\d{10}$/.test(p)) p = '+' + p;
+      return /^\+447\d{9}$/.test(p);
+    }
+
+    var MAIL_DOMAINS = ['gmail.com', 'googlemail.com', 'hotmail.com', 'hotmail.co.uk', 'outlook.com', 'live.com', 'live.co.uk',
+      'msn.com', 'yahoo.com', 'yahoo.co.uk', 'ymail.com', 'icloud.com', 'me.com', 'mac.com', 'aol.com', 'aol.co.uk',
+      'btinternet.com', 'btopenworld.com', 'talk21.com', 'sky.com', 'virginmedia.com', 'virgin.net', 'ntlworld.com',
+      'blueyonder.co.uk', 'talktalk.net', 'tiscali.co.uk', 'gmx.com', 'gmx.co.uk', 'mail.com', 'protonmail.com', 'proton.me'];
+    function editDistance(a, b) {
+      var d = [], i, j;
+      for (i = 0; i <= a.length; i++) { d[i] = [i]; }
+      for (j = 0; j <= b.length; j++) { d[0][j] = j; }
+      for (i = 1; i <= a.length; i++) {
+        for (j = 1; j <= b.length; j++) {
+          var cost = a.charAt(i - 1) === b.charAt(j - 1) ? 0 : 1;
+          d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + cost);
+          if (i > 1 && j > 1 && a.charAt(i - 1) === b.charAt(j - 2) && a.charAt(i - 2) === b.charAt(j - 1)) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
+        }
+      }
+      return d[a.length][b.length];
+    }
+    function suggestEmail(em) {
+      var at = em.lastIndexOf('@');
+      if (at < 1) return '';
+      var dom = em.slice(at + 1).toLowerCase(), best = '', bestD = 99;
+      if (!dom || MAIL_DOMAINS.indexOf(dom) >= 0) return '';
+      MAIL_DOMAINS.forEach(function(x) { var dd = editDistance(dom, x); if (dd < bestD) { bestD = dd; best = x; } });
+      return bestD <= (dom.length >= 10 ? 2 : 1) ? em.slice(0, at + 1) + best : '';
+    }
+    var mailState = { email: '', result: null, promise: null };
+    function checkMailbox(raw) {
+      var em = String(raw || '').trim().toLowerCase();
+      if (!EMAIL_RE.test(em)) return Promise.resolve('unknown');
+      if (mailState.email === em && mailState.promise) return mailState.promise;
+      mailState = { email: em, result: null, promise: null };
+      mailState.promise = Promise.race([
+        fetch(CHECK_URL, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: KEY, Authorization: 'Bearer ' + KEY }, body: JSON.stringify({ email: em }) })
+          .then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }), wait(9000)
+      ]).then(function (j) {
+        var r = (j && j.result) || 'unknown';
+        if (mailState.email === em) { mailState.result = r; if (r === 'invalid' && contact().email.toLowerCase() === em) contactErr(MAIL_GONE); }
+        return r;
+      });
+      return mailState.promise;
+    }
+    function contactErr(text) { $('contactErr').textContent = text; return bad('contact', true); }
+    $('contact').addEventListener('blur', function () {
+      var em = contact().email, hint = $('contactHint'), s = em && EMAIL_RE.test(em) ? suggestEmail(em) : '';
+      hint.textContent = ''; hint.classList.toggle('show', !!s);
+      if (s) {
+        var b = document.createElement('button'); b.type = 'button'; b.textContent = s;
+        b.addEventListener('click', function () { $('contact').value = s; hint.classList.remove('show'); bad('contact', false); checkMailbox(s); });
+        hint.appendChild(document.createTextNode('Did you mean ')); hint.appendChild(b); hint.appendChild(document.createTextNode('?'));
+      }
+      if (em) checkMailbox(em);
+    });
+
+    function validate() {
+      var c = contact(), first = null;
+      function f(id, on) { if (bad(id, on) && !first) first = $(id); }
+      f('postcode', !PC_RE.test(pc()));
+      f('address', v('address').length < 5);
+      f('name', v('name').length < 2);
+      var msg = !c.email && !c.phone ? 'Please enter your email or mobile number.'
+        : c.email ? (!EMAIL_RE.test(c.email) ? 'Please check your email address.' : mailState.email === c.email.toLowerCase() && mailState.result === 'invalid' ? MAIL_GONE : '')
+        : !isUkMobile(c.phone) ? 'Please enter a UK mobile number starting 07, or your email.' : '';
+      if (msg) { contactErr(msg); if (!first) first = $('contact'); } else bad('contact', false);
+      if (!bags) { $('bagsErr').classList.add('show'); if (!first) first = document.querySelector('.bags button'); }
+      if (first) first.focus();
+      return !first;
+    }
+
+    $('f').addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!opened) { checkArea(true); return; }
+      if (!validate()) return;
+      var go = $('go'), label = go.textContent, c = contact();
+      go.disabled = true; go.textContent = 'Sending…';
+      function again(text) { go.disabled = false; go.textContent = text || label; }
+      var d = { name: v('name'), phone: c.phone, email: c.email, postcode: pc(), address: v('address'), bags: bags, notes: v('notes'),
+                website: $('website').value, elapsed_ms: Date.now() - openedAt, ad: window.SubnexSite ? SubnexSite.ad() : null,
+                oai: window.SubnexSite && SubnexSite.oai ? SubnexSite.oai() : null };
+      if (pick) d.day = pick;
+
+      (c.email ? checkMailbox(c.email) : Promise.resolve('')).then(function (m) {
+        if (m === 'invalid') { again(); contactErr(MAIL_GONE); $('contact').focus(); return; }
+        // Координаты по индексу — тогда приложение сразу предложит дату. Не дождались за 4 секунды — не страшно.
+        var toApp = geo(d.postcode).then(function (g) {
+          d.lat = g ? g.lat : null; d.lng = g ? g.lng : null;
+          return rpc('subnex_web_booking', { p_data: d });
+        }).then(function (r) {
+          if (r.ok) return r.json().then(function (j) { return j || {}; }, function () { return {}; });
+          return r.json().then(function (j) { return { error: (j && j.message) || 'ERROR' }; }, function () { return null; });
+        }).catch(function () { return null; });
+        var copy = new FormData();
+        copy.append('access_key', COPY_KEY);
+        copy.append('subject', 'New Collection Booking — Subnex Group (Facebook page)');
+        copy.append('from_name', 'Subnex Website');
+        copy.append('botcheck', d.website);
+        copy.append('Full Name', d.name); copy.append('Phone Number', d.phone); copy.append('Email Address', d.email);
+        copy.append('Postcode', d.postcode); copy.append('Collection Address', d.address); copy.append('Quantity of Bags', d.bags);
+        copy.append('Message / Notes', d.notes);
+        if (d.day) copy.append('Chosen day', d.day);
+        var toMail = fetch('https://api.web3forms.com/submit', { method: 'POST', body: copy, headers: { Accept: 'application/json' } })
+          .then(function (r) { return r.ok; }).catch(function () { return false; });
+
+        return Promise.all([toApp, toMail]).then(function (r) {
+          var a = r[0];
+          if (a && a.error === 'EMAIL_NOT_FOUND') { again(); contactErr(MAIL_GONE); $('contact').focus(); return; }
+          if (a && a.error) a = null;
+          if (!a && !r[1]) { again('Try again'); alert('Sorry, something went wrong. Please try again, or email us at collections@subnex.co.uk'); return; }
+          var first = d.name.split(' ')[0], sms = !d.email, to = sms ? d.phone : d.email, how = sms ? 'text' : 'email';
+          var T = 'Thank you, ' + first + '!', X, K = 'Please keep your bags indoors until your date is confirmed.', lead = true;
+          if (a && a.served === false) {
+            X = 'We don\u2019t collect in your area just yet. We\u2019ve kept your details and we\u2019ll let you know when we do.'; K = ''; lead = false;
+          } else if (a && a.today_window) {
+            T = 'You\u2019re already booked in, ' + first + '!';
+            X = 'There\u2019s no need to book again. Your collection is today, between ' + a.today_window + '.';
+            K = 'Please make sure your bags are outside and easy to see from the street.';
+          } else if (a && a.booked) {
+            T = 'You\u2019re booked in, ' + first + '!';
+            X = 'We\u2019ll collect on ' + a.day_label + '. We\u2019ve sent the confirmation to ' + to + '.';
+            K = 'On the morning we\u2019ll ' + how + ' you a 2‑hour window. Please leave your bags out where we can see them from the street.';
+          } else {
+            X = 'We\u2019ve got your request. We\u2019ll ' + how + ' your collection date to ' + to + ', often within minutes.' + (sms ? '' : ' If you can\u2019t see it, please check your spam folder.');
+          }
+          $('doneTitle').textContent = T; $('doneText').textContent = X; $('doneKeep').textContent = K;
+          if (lead && window.SubnexSite) SubnexSite.lead(d.email, d.phone, a);
+          $('f').style.display = 'none';
+          $('done').style.display = 'block';
+          $('book').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      });
+    });
+
+    // Кнопка «Book» внизу экрана на телефоне — только когда форма не на экране.
+    if ('IntersectionObserver' in window) {
+      var sticky = $('sticky'), past = false, formSeen = true;
+      new IntersectionObserver(function (es) { formSeen = es[0].isIntersecting; upd(); }, { threshold: 0.15 }).observe($('book'));
+      window.addEventListener('scroll', function () { past = window.scrollY > 300; upd(); }, { passive: true });
+      function upd() { sticky.classList.toggle('show', past && !formSeen && $('done').style.display !== 'block'); }
+    }
+  })();
+  </script>
+</body>
+</html>
